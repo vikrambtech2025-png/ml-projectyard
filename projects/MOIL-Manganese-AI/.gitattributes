@@ -1,0 +1,15 @@
+# Normalise line endings
+* text=auto
+
+# Source files
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.css text eol=lf
+*.toml text eol=lf
+
+# Binary / generated
+*.pyc binary
+*.pkl binary
+*.joblib binary
+*.csv binary

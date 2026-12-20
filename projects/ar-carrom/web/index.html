@@ -1,0 +1,25 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR Carrom</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <video id="cam" playsinline muted></video>
+  <canvas id="stage"></canvas>
+  <div id="status">Loading hand tracking...</div>
+  <div id="toolbar">
+    <button id="btn-reset" type="button">Reset</button>
+    <button id="btn-undo" type="button">Undo</button>
+    <button id="btn-sound" type="button">Sound: on</button>
+    <button id="btn-ai" type="button">AI: black</button>
+  </div>
+  <div id="hint">Pinch near your baseline to place the striker, then pinch
+  anywhere and pull back to aim; release to flick.</div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

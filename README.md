@@ -175,3 +175,7 @@
 - All projects follow the same template: PyTorch/scikit-learn model, Gradio UI, Dockerfile, pytest suite.
 - Individual project repos have been archived to keep the GitHub profile focused on production-grade work.
 - See the profile README for the curated, production-grade projects (RAG, agents, MCP, fine-tuning).
+
+## Consolidated projects
+
+This repo now also contains imported ML/AI projects under [`projects/`](./projects/). See [PROJECTS_INDEX.md](./PROJECTS_INDEX.md) for the full list.

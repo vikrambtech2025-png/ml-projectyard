@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="50%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="200" rx="16" fill="url(#bg)"/>
+  <rect x="0" y="0" width="800" height="2" fill="url(#accent)"/>
+  <!-- Crypto/Coin Icon -->
+  <g transform="translate(60,45)">
+    <rect x="0" y="0" width="90" height="110" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+    <!-- Coin -->
+    <circle cx="45" cy="45" r="28" fill="#0d1117" stroke="#f97316" stroke-width="2.5"/>
+    <text x="45" y="55" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#f97316">₿</text>
+    <!-- Chart line -->
+    <polyline points="12,85 25,78 40,82 55,70 70,75 85,65" fill="none" stroke="#f97316" stroke-width="2"/>
+    <circle cx="85" cy="65" r="3" fill="#fb923c"/>
+    <!-- Arrow up -->
+    <polyline points="78,72 85,62 92,72" fill="none" stroke="#22c55e" stroke-width="2"/>
+  </g>
+  <!-- Text -->
+  <text x="180" y="85" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="white">Crypto Tracker</text>
+  <text x="180" y="115" font-family="Arial, sans-serif" font-size="16" fill="#8b949e">Real-Time Cryptocurrency Dashboard</text>
+  <text x="180" y="145" font-family="monospace" font-size="12" fill="#f97316">Streamlit • CoinGecko API • Pandas • Charts</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="50%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="200" rx="16" fill="url(#bg)"/>
+  <rect x="0" y="0" width="800" height="2" fill="url(#accent)"/>
+  <!-- Data/Analysis Icon -->
+  <g transform="translate(60,45)">
+    <rect x="0" y="0" width="90" height="110" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <!-- Pie chart -->
+    <circle cx="45" cy="45" r="30" fill="none" stroke="#f59e0b" stroke-width="3"/>
+    <path d="M45,15 A30,30 0 0,1 75,45 L45,45 Z" fill="#f59e0b" opacity="0.6"/>
+    <path d="M45,15 A30,30 0 0,0 20,60 L45,45 Z" fill="#fbbf24" opacity="0.4"/>
+    <!-- Stats bars -->
+    <rect x="12" y="82" width="20" height="8" rx="2" fill="#f59e0b" opacity="0.8"/>
+    <rect x="35" y="82" width="25" height="8" rx="2" fill="#fbbf24" opacity="0.6"/>
+    <rect x="63" y="82" width="15" height="8" rx="2" fill="#f59e0b" opacity="0.4"/>
+  </g>
+  <!-- Text -->
+  <text x="180" y="85" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="white">Auto EDA Dashboard</text>
+  <text x="180" y="115" font-family="Arial, sans-serif" font-size="16" fill="#8b949e">Automated Exploratory Data Analysis</text>
+  <text x="180" y="145" font-family="monospace" font-size="12" fill="#f59e0b">FastAPI • Pandas • Docker • Streamlit</text>
+</svg>

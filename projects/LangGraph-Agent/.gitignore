@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+.langgraph_api
+
+# Local agent tooling (vendored third-party skills, not project code)
+.agents/
+skills-lock.json
+
+# Test / tooling caches
+.pytest_cache/

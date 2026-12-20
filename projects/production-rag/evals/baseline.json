@@ -1,0 +1,37 @@
+{
+  "pipeline": "production-rag (provider-agnostic build)",
+  "date": "2026-09-26",
+  "status": "healthy - runnable with zero cloud keys (fully local on Ollama)",
+  "runtime": {
+    "host": "FastAPI + Inngest (dev server), bare-metal Windows/Nvidia",
+    "vector_db": "Qdrant 1.19.1 (standalone binary, port 6333)",
+    "embedding": "Ollama 0.34 headless (port 11435), model mxbai-embed-large (1024d)",
+    "llm": "Ollama (port 11435), model llama3.2:3b (OpenAI-compat /v1)",
+    "chunking": "CHUNK_SIZE=1000, CHUNK_OVERLAP=150, page provenance in payloads",
+    "ids": "deterministic uuid5 (idempotent ingest)"
+  },
+  "corpus": {
+    "docs": 3,
+    "chunks": 9,
+    "files": [
+      "Q3-2025-Market-Intelligence-Report.pdf",
+      "Transformer-Architecture-Field-Notes.pdf",
+      "Global-Widgets-Onboarding-Guide.pdf"
+    ]
+  },
+  "retrieval_metrics": {
+    "n": 10,
+    "top_k": 10,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr@10": 0.85,
+    "ndcg@5": 0.8892789260714373
+  },
+  "notes": [
+    "All 10/10 golden queries retrieved the expected (source_id, page);",
+    "7 hit at rank 0, 3 at rank 1 (RR sum 8.5/10 = mrr 0.85);",
+    "hits are degraded by semantic overlap between adjacent short pages in the corpus;",
+    "answer quality eval: see E2E transcript via .tools/ask.py"
+  ]
+}

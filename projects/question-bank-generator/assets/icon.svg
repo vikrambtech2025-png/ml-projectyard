@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="50%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="200" rx="16" fill="url(#bg)"/>
+  <rect x="0" y="0" width="800" height="2" fill="url(#accent)"/>
+  <!-- Document/Question Icon -->
+  <g transform="translate(60,45)">
+    <rect x="0" y="0" width="90" height="110" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="2"/>
+    <!-- Document -->
+    <rect x="15" y="10" width="60" height="75" rx="4" fill="#0d1117" stroke="#ec4899" stroke-width="1.5"/>
+    <rect x="22" y="22" width="40" height="4" rx="2" fill="#ec4899" opacity="0.6"/>
+    <rect x="22" y="32" width="35" height="3" rx="1" fill="#64748b"/>
+    <rect x="22" y="40" width="38" height="3" rx="1" fill="#64748b"/>
+    <rect x="22" y="48" width="30" height="3" rx="1" fill="#64748b"/>
+    <!-- Question mark -->
+    <circle cx="60" cy="75" r="15" fill="#0d1117" stroke="#ec4899" stroke-width="2"/>
+    <text x="60" y="81" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#ec4899">?</text>
+  </g>
+  <!-- Text -->
+  <text x="180" y="85" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="white">Question Bank Generator</text>
+  <text x="180" y="115" font-family="Arial, sans-serif" font-size="16" fill="#8b949e">AI-Powered Exam Question Generator</text>
+  <text x="180" y="145" font-family="monospace" font-size="12" fill="#ec4899">Flask • PyMuPDF • SQLite • NLP</text>
+</svg>

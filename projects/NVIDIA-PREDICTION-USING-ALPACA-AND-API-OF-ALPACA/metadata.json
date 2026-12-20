@@ -1,0 +1,5 @@
+{
+  "name": "NVIDIA Predictive Insights",
+  "description": "A world-class stock analysis dashboard that leverages Gemini 3's reasoning to simulate Random Forest predictions and technical analysis on live market data.",
+  "requestFramePermissions": []
+}

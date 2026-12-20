@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="50%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="200" rx="16" fill="url(#bg)"/>
+  <rect x="0" y="0" width="800" height="2" fill="url(#accent)"/>
+  <!-- ML Icon -->
+  <g transform="translate(60,45)">
+    <rect x="0" y="0" width="90" height="110" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+    <!-- Brain/Neural -->
+    <circle cx="45" cy="35" r="8" fill="#3b82f6" opacity="0.8"/>
+    <circle cx="25" cy="55" r="6" fill="#60a5fa" opacity="0.6"/>
+    <circle cx="65" cy="55" r="6" fill="#60a5fa" opacity="0.6"/>
+    <circle cx="45" cy="75" r="6" fill="#3b82f6" opacity="0.4"/>
+    <!-- Connections -->
+    <line x1="45" y1="43" x2="25" y2="49" stroke="#3b82f6" stroke-width="1.5" opacity="0.6"/>
+    <line x1="45" y1="43" x2="65" y2="49" stroke="#3b82f6" stroke-width="1.5" opacity="0.6"/>
+    <line x1="25" y1="61" x2="45" y2="69" stroke="#3b82f6" stroke-width="1.5" opacity="0.6"/>
+    <line x1="65" y1="61" x2="45" y2="69" stroke="#3b82f6" stroke-width="1.5" opacity="0.6"/>
+    <!-- Stock line -->
+    <polyline points="12,90 30,80 50,85 70,70 85,75" fill="none" stroke="#3b82f6" stroke-width="2"/>
+  </g>
+  <!-- Text -->
+  <text x="180" y="85" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="white">Stock Predictor</text>
+  <text x="180" y="115" font-family="Arial, sans-serif" font-size="16" fill="#8b949e">ML-Powered Stock Price Prediction</text>
+  <text x="180" y="145" font-family="monospace" font-size="12" fill="#3b82f6">Flask • scikit-learn • yfinance • pandas</text>
+</svg>

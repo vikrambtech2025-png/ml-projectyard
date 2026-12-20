@@ -1,0 +1,31 @@
+# Core runtime dependencies for the Email Reader & Notification Agent.
+# The agent is designed so that all of these are OPTIONAL for running the
+# deterministic test suite and the mock prototype:
+#   - google-*   : only needed for LIVE Gmail access
+#   - streamlit  : only needed for the dashboard
+#   - plyer      : only needed for Windows desktop toasts
+#   - win10toast : fallback toast backend (needs setuptools<81)
+# Tests use the standard-library unittest runner, so pytest is NOT required:
+#   python -m unittest discover -t . -s tests
+
+# --- Live Gmail (read-only, OAuth 2.0) ---
+google-api-python-client>=2.100.0
+google-auth>=2.23.0
+google-auth-oauthlib>=1.1.0
+
+# --- Dashboard ---
+streamlit>=1.30.0
+
+# --- Encryption at rest (optional) ---
+# Only needed when ENCRYPT_AT_REST=true. Encrypts sensitive email content in
+# the local SQLite file; everything else runs fine without it.
+cryptography>=41.0.0
+
+# --- Windows desktop notifications (preferred backend first) ---
+plyer>=2.1.0 ; sys_platform == "win32"
+# win10toast is a fallback; it requires pkg_resources, i.e. setuptools<81.
+win10toast>=0.9 ; sys_platform == "win32"
+setuptools<81 ; sys_platform == "win32"
+
+# --- Tests (optional; the suite runs with stdlib unittest) ---
+pytest>=7.4.0

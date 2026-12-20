@@ -1,0 +1,30 @@
+﻿:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: #101418; overflow: hidden; }
+#app { position: relative; width: 100%; height: 100%; }
+#cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;
+       transform: scaleX(-1); visibility: hidden; }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#status {
+  position: absolute; top: 10px; left: 10px; max-width: min(430px, 72vw);
+  background: rgba(8, 10, 14, 0.55); border-radius: 10px;
+  color: #f2f2f2; font: 13px/1.45 Consolas, monospace;
+  padding: 10px 12px; white-space: pre-line; pointer-events: none;
+}
+#toolbar { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+           display: flex; gap: 8px; }
+#toolbar button {
+  border: 1px solid rgba(255,255,255,0.25); border-radius: 999px;
+  background: rgba(15, 22, 30, 0.75); color: #eef;
+  font-size: 13px; padding: 7px 14px; cursor: pointer;
+}
+#toolbar button:hover { background: rgba(40, 60, 80, 0.85); }
+#hint {
+  position: absolute; bottom: 12px; right: 12px; max-width: 300px;
+  background: rgba(8, 10, 14, 0.55); border-radius: 10px;
+  color: #cfd8dc; font-size: 11.5px; line-height: 1.5; padding: 8px 10px;
+}
+@media (max-width: 640px) { #hint { display: none; } }

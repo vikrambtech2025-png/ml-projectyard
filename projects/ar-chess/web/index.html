@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>AR Chess</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="view"></canvas>
+</div>
+
+<div id="start-overlay">
+  <div class="card">
+    <h1>&#9820; AR Chess</h1>
+    <p>Move pieces by pinching your thumb and index finger over them,<br>then opening your hand to drop them on a target square.</p>
+    <p class="small">Uses your webcam for hand tracking. Bright, even lighting works best.</p>
+    <button id="start-btn">Start Camera</button>
+    <p id="boot-error" class="small" style="color:#ff8f5e;display:none"></p>
+  </div>
+</div>
+
+<div id="panel"></div>
+
+<div id="controls">
+  <button id="btn-ai" class="b">AI: Off</button>
+  <button id="btn-reset">Reset</button>
+  <button id="btn-undo">Undo</button>
+  <button id="btn-sound">Sound: On</button>
+  <button id="btn-quit">Quit</button>
+</div>
+
+<script src="vendor/chess.min.js"></script>
+<script src="profiles.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

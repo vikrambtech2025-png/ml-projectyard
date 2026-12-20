@@ -1,0 +1,5 @@
+Model selection depends on data:
+
+- Linear Regression → simple numeric relationships
+- Random Forest → non-linear patterns
+- Time Series models → when data has time dependency

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Price Predictor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .loading {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Stock Price Predictor</h1>
+        
+        <div class="form-group">
+            <label for="symbol">Enter Stock Symbol:</label>
+            <input type="text" id="symbol" placeholder="e.g., AAPL, GOOGL, MSFT" />
+        </div>
+        
+        <button onclick="predictStock()">Predict Price</button>
+        
+        <div id="loading" class="loading">
+            <p>Analyzing stock data... Please wait...</p>
+        </div>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function predictStock() {
+            const symbol = document.getElementById('symbol').value.trim();
+            const resultDiv = document.getElementById('result');
+            const loadingDiv = document.getElementById('loading');
+            
+            if (!symbol) {
+                resultDiv.innerHTML = '<div class="result error">Please enter a stock symbol</div>';
+                return;
+            }
+            
+            // Show loading
+            loadingDiv.style.display = 'block';
+            resultDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({symbol: symbol})
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    const directionEmoji = data.direction === 'UP' ? '📈' : '📉';
+                    const directionClass = data.direction === 'UP' ? 'success' : 'error';
+                    
+                    resultDiv.innerHTML = `
+                        <div class="result ${directionClass}">
+                            <h3>${data.company_name} (${data.symbol})</h3>
+                            <p><strong>Current Price:</strong> $${data.current_price}</p>
+                            <p><strong>Predicted Price:</strong> $${data.predicted_price} ${directionEmoji}</p>
+                            <p><strong>Change:</strong> $${data.change} (${data.change_percent}%)</p>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<div class="result error">Error: ${data.error}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="result error">Network error: ${error.message}</div>`;
+            } finally {
+                loadingDiv.style.display = 'none';
+            }
+        }
+        
+        // Allow Enter key to submit
+        document.getElementById('symbol').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                predictStock();
+            }
+        });
+    </script>
+</body>
+</html>

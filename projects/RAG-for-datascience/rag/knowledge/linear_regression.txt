@@ -1,0 +1,10 @@
+Linear Regression is used when the target variable is continuous.
+
+Use it when:
+- Relationship between variables is linear
+- Dataset is small to medium
+- Features are numeric
+
+Avoid when:
+- Data is highly non-linear
+- Many complex interactions exist

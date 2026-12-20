@@ -1,0 +1,42 @@
+# --- Secrets: never commit these ---
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+client_secret*.json
+
+# --- Local data (email bodies, state, logs) ---
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+logs/
+*.log
+
+# --- Encryption keys: never commit these ---
+encryption.key
+*.key
+*.pem
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

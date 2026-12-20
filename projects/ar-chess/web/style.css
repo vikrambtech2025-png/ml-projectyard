@@ -1,0 +1,119 @@
+﻿html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #111;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  color: #e8e8e8;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#stage, #view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#view {
+  display: block;
+}
+
+#panel {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  max-width: min(78vw, 340px);
+  background: rgba(20, 22, 32, 0.82);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  backdrop-filter: blur(3px);
+  z-index: 10;
+  pointer-events: none;
+}
+#panel h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  color: #fff;
+}
+#panel .status {
+  font-weight: 600;
+  color: #7fe08a;
+}
+#panel .status.check { color: #ffcf40; }
+#panel .status.end { color: #ff8f5e; }
+#panel .small {
+  color: #b9bec9;
+  font-size: 12px;
+}
+
+#controls {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  z-index: 10;
+  max-width: 96vw;
+}
+#controls button {
+  background: rgba(30, 33, 46, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e8e8e8;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(3px);
+  transition: background 0.15s, transform 0.1s;
+}
+#controls button:hover { background: rgba(52, 57, 78, 0.92); }
+#controls button:active { transform: scale(0.95); }
+#controls button.b { font-weight: 700; }
+
+#start-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 12, 18, 0.92);
+  z-index: 50;
+}
+#start-overlay.hidden { display: none; }
+.card {
+  text-align: center;
+  background: #1a1d29;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 34px 40px;
+  max-width: min(92vw, 460px);
+}
+.card h1 { margin: 0 0 10px; font-size: 28px; }
+.card p { color: #c6cad5; line-height: 1.55; }
+.card .small { font-size: 12px; color: #8a8f9c; }
+.card button {
+  margin-top: 12px;
+  background: #2f6f4f;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 30px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.card button:hover { background: #3a835f; }
+
+@media (max-width: 700px) {
+  #panel { font-size: 12px; padding: 8px 11px; }
+  #panel h2 { font-size: 14px; }
+  #controls button { padding: 8px 12px; font-size: 13px; }
+}

@@ -1,0 +1,226 @@
+/* Custom styles for the MOIL Manganese AI dashboard
+   Optimistic, vision-friendly palette (WCAG AA contrast aware) */
+
+:root {
+    --moil-primary: #047857;      /* emerald-700  — main brand */
+    --moil-primary-deep: #065F46; /* emerald-800  — gradients */
+    --moil-sun: #D97706;          /* amber-600    — optimistic accent */
+    --moil-sun-deep: #92400E;     /* amber-800    — accent text on light */
+    --moil-ink: #111827;          /* gray-900     — high-contrast text */
+    --moil-paper: #FFFFFF;        /* main background */
+    --moil-mint: #F0FDF4;         /* light mint    — sidebar / surfaces */
+    --risk-low: #15803D;          /* green-700 */
+    --risk-med: #B45309;          /* amber-700 */
+    --risk-high: #B91C1C;         /* red-700 */
+}
+
+/* Main container */
+.main > div {
+    padding-top: 1rem;
+}
+
+/* Base text (best on white) */
+html, body, [class*="css"] {
+    font-family: "Segoe UI", "Inter", -apple-system, sans-serif;
+}
+
+/* Header banner — optimistic gradient, white text on deep emerald (AA+) */
+.moil-header {
+    background: linear-gradient(120deg, #047857 0%, #065F46 55%, #064E3B 100%);
+    padding: 1.6rem 1.8rem;
+    border-radius: 14px;
+    color: #FFFFFF;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 6px 18px rgba(6, 78, 59, 0.25);
+    border-left: 6px solid #F59E0B;
+}
+
+.moil-header h1 {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.moil-header p {
+    margin: 0.35rem 0 0 0;
+    color: #ECFDF5;
+    opacity: 1;
+    font-size: 1rem;
+}
+
+/* KPI cards — crisp white, emerald accent border, dark text */
+div[data-testid="stMetric"] {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid #D1FAE5;
+    border-left: 5px solid #047857;
+    box-shadow: 0 2px 8px rgba(4, 120, 87, 0.08);
+}
+
+div[data-testid="stMetric"] label {
+    color: #065F46;
+    font-weight: 600;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #111827;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+div[data-testid="stMetricDelta"] {
+    color: #047857;
+}
+
+/* Risk badges — bold, AA contrast on tinted backgrounds */
+.risk-badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 12px;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.risk-high { background: #B91C1C; }
+.risk-medium { background: #B45309; }
+.risk-low { background: #15803D; }
+
+/* Recommendation cards — sunny and readable */
+.reco-card {
+    background: #FFFBEB;
+    border-left: 5px solid #D97706;
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.6rem;
+    color: #92400E;
+    font-size: 1rem;
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.12);
+}
+
+/* Cause cards — clearly flagged but readable */
+.cause-card {
+    background: #FEF2F2;
+    border-left: 5px solid #B91C1C;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    color: #7F1D1D;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(185, 28, 28, 0.10);
+}
+
+/* Sidebar — light optimistic mint with dark readable text */
+section[data-testid="stSidebar"] {
+    background-color: #F0FDF4;
+    border-right: 1px solid #D1FAE5;
+}
+section[data-testid="stSidebar"] * {
+    color: #111827;
+}
+section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: #065F46;
+}
+
+/* Radio options — clear contrast for selected item */
+section[data-testid="stSidebar"] label { font-weight: 500; }
+
+/* Buttons — optimistic emerald */
+.stButton > button, .stDownloadButton > button {
+    background: linear-gradient(120deg, #047857, #065F46);
+    color: #FFFFFF;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+    background: linear-gradient(120deg, #059669, #047857);
+    color: #FFFFFF;
+}
+
+/* Tabs — active tab in emerald */
+.stTabs [data-baseweb="tab-list"] button[aria-selected="true"] {
+    color: #065F46;
+    font-weight: 700;
+}
+
+/* Data source tag — high-contrast chips */
+.data-tag {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-left: 4px;
+    font-weight: 600;
+}
+.data-real { background: #DCFCE7; color: #14532D; border: 1px solid #86EFAC; }
+.data-sim { background: #FEF3C7; color: #78350F; border: 1px solid #FCD34D; }
+
+/* Headers */
+h1, h2, h3, h4 { color: #064E3B; }
+
+/* Expanders / info boxes — warm readable */
+div[data-testid="stExpander"] {
+    border: 1px solid #D1FAE5;
+    border-radius: 10px;
+    background: #FAFDF8;
+}
+
+/* ============================================================
+   RESPONSIVE LAYER — fluid typography + mobile stacking
+   ============================================================ */
+
+/* Fluid typography across breakpoints */
+.moil-header h1 { font-size: clamp(1.3rem, 2.2vw + 0.9rem, 1.9rem); }
+.moil-header p { font-size: clamp(0.85rem, 1vw + 0.5rem, 1rem); }
+div[data-testid="stMetricValue"] { font-size: clamp(1.15rem, 1.5vw + 0.8rem, 1.5rem); }
+
+/* Prevent embedded maps / charts from overflowing */
+iframe, svg, [data-testid="stImage"] img, [data-testid="stPlotlyChart"] {
+    max-width: 100% !important;
+}
+iframe { width: 100% !important; }
+
+/* Small desktops / large tablets */
+@media (max-width: 1100px) {
+    .moil-header { padding: 1.2rem 1.2rem; }
+    .main > div { padding-top: 0.6rem; }
+}
+
+/* Tablets (landscape) */
+@media (max-width: 900px) {
+    div[data-testid="stColumn"] { min-width: 100% !important; } /* stack columns */
+    div[data-testid="stMetric"] { padding: 0.7rem; }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+    .main .block-container { padding: 1rem 0.8rem !important; }
+    .moil-header {
+        padding: 1rem;
+        border-left-width: 4px;
+        border-radius: 10px;
+    }
+    .stTabs [data-baseweb="tab-list"] { gap: 0.2rem; }
+    .stTabs [data-baseweb="tab"] {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.85rem;
+    }
+    div[data-testid="stMetric"] {
+        border-radius: 10px;
+        margin-bottom: 0.35rem;
+    }
+    .risk-badge { font-size: 0.85rem; padding: 0.3rem 0.7rem; }
+    section[data-testid="stSidebar"] { width: 15rem !important; }
+    .stButton > button, .stDownloadButton > button { width: 100%; }
+}
+
+/* Very small phones */
+@media (max-width: 400px) {
+    .moil-header h1 { font-size: 1.2rem; }
+    section[data-testid="stSidebar"] { width: 13rem !important; }
+}

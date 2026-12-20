@@ -1,0 +1,74 @@
+# ── Python ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+develop-eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+
+# ── Virtual environments ───────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── IDE / editors ──────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Jupyter ────────────────────────────────────────────
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# ── ML artifacts & data ────────────────────────────────
+models/
+output/
+datasets/
+data/geological/
+data/production/
+data/equipment/
+data/samples/
+data/satellite/
+data/weather/
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+*.onnx
+*.pt
+*.pth
+
+# ── Generated / large CSVs ─────────────────────────────
+data/templates/*_template.csv
+*.csv.bak
+
+# ── App runtime ────────────────────────────────────────
+.gradio/
+.streamlit/secrets.toml
+*.log
+.server_pids
+
+# ── Submission artifacts ───────────────────────────────
+*.pptx
+*.pdf
+*.pptx.*
+
+# ── Secrets ────────────────────────────────────────────
+.env
+.env.*
+*.pem
+*.key
